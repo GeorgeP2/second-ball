@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Man Utd were 19th but only 16% to go down · Second Ball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout: one reading column; a three-number summary, then one bar chart, then the evidence table. */
+  :root {
+    --bg: #f7f8fa; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #4c5058; --muted: #898781;
+    --line: #e1e0d9; --bar: #2a78d6; --bar-soft: #b9d0ee; --track: #eef0f3;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121315; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --line: #2c2c2a; --bar: #3987e5; --bar-soft: #2b4466; --track: #232426; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 var(--body);
+    padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+  }
+  main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { font-size: 1.2rem; line-height: 1.3; }
+  p { margin: 0; max-width: 65ch; color: var(--ink-2); }
+  p strong { color: var(--ink); font-weight: 600; }
+  .home { font: 600 0.85rem var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .home:hover { color: var(--ink); }
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .lede { font-size: 1.08rem; color: var(--ink); }
+  .note { font-size: 0.85rem; color: var(--muted); }
+
+  /* the row they sit in */
+  .row { font-variant-numeric: tabular-nums; overflow-x: auto; }
+  .row table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  .row th, .row td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .row th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .row th:first-child, .row td:first-child { text-align: left; }
+
+  /* three models, three answers */
+  .answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .answer { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .answer .num { font-family: var(--display); font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .answer .what { font-weight: 600; font-size: 0.92rem; }
+  .answer .why { font-size: 0.82rem; color: var(--ink-2); }
+  @media (max-width: 560px) { .answers { grid-template-columns: 1fr; } }
+
+  /* bar chart: one scale, 0 to 100% */
+  .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: center; font-variant-numeric: tabular-nums; }
+  .bars .label { font-size: 0.88rem; color: var(--ink-2); white-space: nowrap; }
+  .bars .label.actual { color: var(--ink); font-weight: 600; }
+  .track { position: relative; height: 22px; background:
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 25% 0 / 1px 100% no-repeat,
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 75% 0 / 1px 100% no-repeat,
+      var(--track);
+    border-radius: 0 4px 4px 0; }
+  .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar-soft); border-radius: 0 4px 4px 0; }
+  .fill.actual { background: var(--bar); }
+  .value { position: absolute; top: 50%; transform: translate(8px, -50%); font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .barrow { display: contents; }
+  .barrow:hover .fill { background: var(--bar); }
+  .axis { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .axis .ticks { display: flex; justify-content: space-between; }
+  .axis .spacer { visibility: hidden; font-size: 0.88rem; font-weight: 600; white-space: nowrap; height: 0; overflow: hidden; }
+  .key { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.8rem; color: var(--ink-2); }
+  .key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--bar-soft); }
+  .key span.actual::before { background: var(--bar); }
+
+  /* evidence */
+  .history .track { height: 18px; }
+  .history td.bar { width: 45%; min-width: 120px; }
+  ul { margin: 0; padding-left: 1.2em; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+  li strong { color: var(--ink); }
+  footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+<body>
+<main>
+  <a class="home" href="./">&larr; Second Ball</a>
+  <section>
+    <span class="eyebrow">Premier League 2026-27 · after matchday 10 · snapshot from 22 November 2026</span>
+    <h1>Why Man Utd are 19th but only 16% to go down</h1>
+    <p class="lede">The table says trouble. The model says 16%. The whole gap comes from one input: Man Utd finished third last season.</p>
+    <div class="row">
+      <table>
+        <thead><tr><th>Team</th><th>Position</th><th>Played</th><th>Points</th><th>Goal difference</th><th>Gap to 17th</th><th>Last season</th></tr></thead>
+        <tbody><tr><td>Man Utd</td><td>19th</td><td>10</td><td>8</td><td>−5</td><td>−1</td><td>3rd</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three models, three answers</h2>
+    <div class="answers">
+      <div class="answer">
+        <span class="num">45%</span>
+        <span class="what">Table only</span>
+        <span class="why">XGBoost on points, matches played, position, goal difference and gap to 17th.</span>
+      </div>
+      <div class="answer">
+        <span class="num">16%</span>
+        <span class="what">Table + last season's finish</span>
+        <span class="why">The same model with one more input. Third place last season cuts the risk by two thirds.</span>
+      </div>
+      <div class="answer">
+        <span class="num">8%</span>
+        <span class="what">Season simulation</span>
+        <span class="why">Elo rating of 1576, above the league average of 1500, with the remaining fixtures played out 10,000 times.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Same table row, different last season</h2>
+    <p>Man Utd's row was rerun through the XGBoost model with nothing changed except where they finished last season. The answer moves from 16% to 78%.</p>
+    <div class="chart" role="img" aria-label="Bar chart of Man Utd's relegation chance for six different last-season finishes: 3rd 16%, 6th 25%, 10th 31%, 14th 43%, 17th 72%, promoted 78%.">
+      <div class="bars">
+        <div class="barrow" title="Finished 3rd last season (actual): 16% chance of relegation"><span class="label actual">3rd (actual)</span><div class="track"><div class="fill actual" style="width:16%"></div><span class="value" style="left:16%">16%</span></div></div>
+        <div class="barrow" title="If they had finished 6th: 25%"><span class="label">6th</span><div class="track"><div class="fill" style="width:25%"></div><span class="value" style="left:25%">25%</span></div></div>
+        <div class="barrow" title="If they had finished 10th: 31%"><span class="label">10th</span><div class="track"><div class="fill" style="width:31%"></div><span class="value" style="left:31%">31%</span></div></div>
+        <div class="barrow" title="If they had finished 14th: 43%"><span class="label">14th</span><div class="track"><div class="fill" style="width:43%"></div><span class="value" style="left:43%">43%</span></div></div>
+        <div class="barrow" title="If they had finished 17th: 72%"><span class="label">17th</span><div class="track"><div class="fill" style="width:72%"></div><span class="value" style="left:72%">72%</span></div></div>
+        <div class="barrow" title="If they had been promoted: 78%"><span class="label">Promoted</span><div class="track"><div class="fill" style="width:78%"></div><span class="value" style="left:78%">78%</span></div></div>
+      </div>
+      <div class="axis"><span class="spacer">3rd (actual)</span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+      <div class="key"><span class="actual">What actually happened</span><span>What-if finishes</span></div>
+    </div>
+    <p class="note">Chance of relegation for a team 19th with 8 points from 10 matches, goal difference −5, one point behind 17th. Every other team's row is left as it is.</p>
+  </section>
+
+  <section>
+    <h2>What history says</h2>
+    <p>Teams in the bottom three after 10 matches, across the 31 seasons from 1995-96 to 2025-26, split by where they finished the season before.</p>
+    <div class="row history">
+      <table>
+        <thead><tr><th>Last season</th><th>In the bottom three after 10</th><th>Relegated</th><th>Share relegated</th><th class="bar" aria-hidden="true"></th></tr></thead>
+        <tbody>
+          <tr><td>Top six</td><td>2</td><td>0</td><td>0%</td><td class="bar"><div class="track"><div class="fill actual" style="width:0%"></div></div></td></tr>
+          <tr><td>7th to 17th</td><td>62</td><td>29</td><td>47%</td><td class="bar"><div class="track"><div class="fill actual" style="width:47%"></div></div></td></tr>
+          <tr><td>Promoted</td><td>29</td><td>23</td><td>79%</td><td class="bar"><div class="track"><div class="fill actual" style="width:79%"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>The direction is real.</strong> Promoted sides in the bottom three went down far more often than established ones.</li>
+      <li><strong>The top-six figure rests on two teams.</strong> Everton in 2005-06 had finished fourth; Spurs in 2007-08 had finished fifth. Both recovered to 11th.</li>
+      <li><strong>Two cases cannot separate 16% from 30%.</strong> The model is confident here on very little evidence.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to read it</h2>
+    <ul>
+      <li><strong>The XGBoost model over-reads this one input.</strong> The jump from 43% for a 14th-place finish to 72% for 17th is too sharp to be anything but noise in a thin part of the data.</li>
+      <li><strong>The simulation points the same way for a different reason.</strong> Its rating is built from several seasons of results, not one finishing position, and it still has Man Utd as an above-average side.</li>
+      <li><strong>A sensible range is roughly 10% to 25%.</strong> Well below the 45% the table alone suggests, but neither exact figure deserves much trust.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Results from football-data.co.uk, plus eight provisional results from 21 and 22 November 2026. Liverpool v Man Utd was still in play and is not included. Models validated by leaving one season out at a time.
+  </footer>
+</main>
+</body>
+</html>
